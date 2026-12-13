@@ -32,6 +32,11 @@ RECITATIONS = {
     6: "mirrors.quranicaudio.com/everyayah/Husary_64kbps", 7: "Alafasy/mp3", 9: "Minshawi/Murattal/mp3",
     10: "Shuraym/mp3", 12: "mirrors.quranicaudio.com/everyayah/Husary_Muallim_128kbps",
 }
+# On Quran Foundation's servers but not in its list, so there is nothing to ask about them.
+UNLISTED = ["dosari", "ghamdi", "husaryMujawwad"]
+# Recitations Quran Foundation has asked to have removed, a number or a name from above, as
+# text. The app deletes people's downloads of them. Edited by hand, only on their request.
+REMOVED = set()
 
 
 class Stop(Exception):
@@ -124,6 +129,10 @@ def build(available, snapshot):
             continue
         changes = moved(number, snapshot(available[number]))
         out[str(number)] = {"available": True, "moved": changes} if changes else {"available": True}
+    for name in UNLISTED:
+        out[name] = {"available": True}
+    for name in REMOVED:
+        out[name] = {"available": False}
     return {"version": 1, "recitations": out}
 
 

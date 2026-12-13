@@ -21,7 +21,7 @@ ALL = {n: n for n in update.RECITATIONS}
 class Tests(unittest.TestCase):
     def test_nothing_changed(self):
         feed = update.build(ALL, records)
-        self.assertEqual(set(feed["recitations"]), {str(n) for n in ALL})
+        self.assertEqual(set(feed["recitations"]), {str(n) for n in ALL} | set(update.UNLISTED))
         self.assertTrue(all(e == {"available": True} for e in feed["recitations"].values()))
 
     def test_a_full_address_to_the_same_file_has_not_moved(self):
@@ -35,6 +35,14 @@ class Tests(unittest.TestCase):
     def test_a_withdrawn_recitation(self):
         feed = update.build({n: n for n in ALL if n != 7}, records)
         self.assertEqual(feed["recitations"]["7"], {"available": False})
+
+    def test_one_they_asked_to_have_removed(self):
+        update.REMOVED = {"ghamdi", "7"}
+        try:
+            feed = update.build(ALL, records)["recitations"]
+        finally:
+            update.REMOVED = set()
+        self.assertEqual([k for k in feed if not feed[k]["available"]], ["7", "ghamdi"])
 
     def test_unclear_answers_publish_nothing(self):
         for available, fetch in [({}, records), (ALL, lambda n: []), (ALL, lambda n: records(n)[5:]),
