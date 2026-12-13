@@ -1,0 +1,33 @@
+{
+ "checked": "2026-12-13",
+ "recitations": {
+  "1": {
+   "available": true
+  },
+  "10": {
+   "available": true
+  },
+  "12": {
+   "available": true
+  },
+  "2": {
+   "available": true
+  },
+  "3": {
+   "available": true
+  },
+  "4": {
+   "available": true
+  },
+  "6": {
+   "available": true
+  },
+  "7": {
+   "available": true
+  },
+  "9": {
+   "available": true
+  }
+ },
+ "version": 1
+}
