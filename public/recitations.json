@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-13",
+ "checked": "2026-12-15",
  "recitations": {
   "1": {
    "available": true
@@ -26,6 +26,15 @@
    "available": true
   },
   "9": {
+   "available": true
+  },
+  "dosari": {
+   "available": true
+  },
+  "ghamdi": {
+   "available": true
+  },
+  "husaryMujawwad": {
    "available": true
   }
  },
