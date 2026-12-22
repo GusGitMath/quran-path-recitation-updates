@@ -1,0 +1,3 @@
+*.onnx binary
+*.zip binary
+listening/v3/reference/ref-v3.json binary
